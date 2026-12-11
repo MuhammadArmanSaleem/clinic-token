@@ -24,8 +24,23 @@ const CONTENT = {
       token: "Token",
       name: "Name",
       phone: "Phone",
-      status: "Status"
+      status: "Status",
+      action: ""
     }
+  },
+  cancel: {
+    button: "Cancel",
+    cancelled: function (token) {
+      return "Token " + token + " cancelled.";
+    }
+  },
+  dialog: {
+    title: "Cancel this token?",
+    question: function (token, name) {
+      return "Token " + token + " for " + name + " will be cancelled.";
+    },
+    keep: "Keep",
+    cancelToken: "Cancel token"
   },
   status: {
     waiting: "Waiting",

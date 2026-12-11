@@ -20,7 +20,7 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
 - [x] **Task 6 (R1a, R6a, R7, R7a) — files: index.html, content.js, ui.js.** Build the page: Tailwind, the booking form with the 11-digit phone rule, the token list with the three status badges, three message slots, load/save, "No tokens yet.".
   Check: booking Ahmed and Sara shows tokens 1 and 2 as waiting. A 10-digit phone is refused under the form. A refresh keeps both tokens. Tests still show 8 of 8.
 
-- [ ] **Task 7 (R4, R4a, R4b, R6a) — files: index.html, content.js, ui.js.** Add a Cancel button only on waiting rows, the confirmation dialog (Keep / Cancel token, Escape closes), saving and the list message.
+- [x] **Task 7 (R4, R4a, R4b, R6a) — files: index.html, content.js, ui.js.** Add a Cancel button only on waiting rows, the confirmation dialog (Keep / Cancel token, Escape closes), saving and the list message.
   Check: cancelling token 2 asks first; Keep changes nothing and shows no message; Cancel token marks it cancelled, says so under the list, and a refresh keeps it cancelled. A called row has no Cancel button. Tests still 8 of 8.
 
 - [ ] **Task 8 (R5, R5a, R6a) — files: index.html, content.js, ui.js.** Add the Call next button, the "Now serving" line, the called-row highlight, and the refusal when nobody is waiting.

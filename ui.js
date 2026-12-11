@@ -17,6 +17,7 @@
   };
 
   var clinic = loadClinic();
+  var pendingCancel = null;
 
   function loadClinic() {
     try {
@@ -92,6 +93,25 @@
     return td;
   }
 
+  function buildActionCell(token) {
+    var td = document.createElement("td");
+    td.className = "py-2 text-right";
+
+    if (token.status === "waiting") {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className =
+        "rounded border border-red-300 px-3 py-1 text-xs font-medium text-red-700 hover:bg-red-50";
+      button.textContent = CONTENT.cancel.button;
+      button.addEventListener("click", function () {
+        openCancelDialog(token);
+      });
+      td.appendChild(button);
+    }
+
+    return td;
+  }
+
   function render() {
     var tokens = clinic.getTokens();
     var tbody = document.getElementById("token-rows");
@@ -105,6 +125,7 @@
       row.appendChild(cell(token.name, "py-2 pr-3"));
       row.appendChild(cell(token.phone, "py-2 pr-3 text-slate-600"));
       row.appendChild(statusCell(token.status));
+      row.appendChild(buildActionCell(token));
 
       tbody.appendChild(row);
     });
@@ -112,6 +133,37 @@
     var empty = document.getElementById("empty-list");
     empty.textContent = CONTENT.list.empty;
     empty.classList.toggle("hidden", tokens.length > 0);
+  }
+
+  function openCancelDialog(token) {
+    pendingCancel = token.token;
+    setText("dialog-title", CONTENT.dialog.title);
+    setText("dialog-text", CONTENT.dialog.question(token.token, token.name));
+    var dialog = document.getElementById("cancel-dialog");
+    dialog.showModal();
+    document.getElementById("keep-button").focus();
+  }
+
+  function closeCancelDialog() {
+    pendingCancel = null;
+    var dialog = document.getElementById("cancel-dialog");
+    if (dialog.open) {
+      dialog.close();
+    }
+  }
+
+  function cancelToken(tokenNumber) {
+    var result = clinic.cancel(tokenNumber);
+    closeCancelDialog();
+
+    if (!result.ok) {
+      showMessage("list", result.error, true);
+      return;
+    }
+
+    saveClinic();
+    render();
+    showMessage("list", CONTENT.cancel.cancelled(tokenNumber), false);
   }
 
   function applyContent() {
@@ -127,6 +179,10 @@
     setText("col-name", CONTENT.list.columns.name);
     setText("col-phone", CONTENT.list.columns.phone);
     setText("col-status", CONTENT.list.columns.status);
+    setText("col-action", CONTENT.list.columns.action);
+    setText("dialog-title", CONTENT.dialog.title);
+    setText("keep-button", CONTENT.dialog.keep);
+    setText("cancel-token-button", CONTENT.dialog.cancelToken);
 
     document.getElementById("name-input").placeholder =
       CONTENT.booking.namePlaceholder;
@@ -164,6 +220,15 @@
   }
 
   document.getElementById("booking-form").addEventListener("submit", onBook);
+  document.getElementById("keep-button").addEventListener("click", closeCancelDialog);
+  document.getElementById("cancel-token-button").addEventListener("click", function () {
+    if (pendingCancel !== null) {
+      cancelToken(pendingCancel);
+    }
+  });
+  document.getElementById("cancel-dialog").addEventListener("close", function () {
+    pendingCancel = null;
+  });
 
   applyContent();
   render();
