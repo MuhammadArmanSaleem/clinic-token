@@ -70,6 +70,12 @@
     tokens = [];
   }
 
+  function countTaken() {
+    return tokens.filter(
+      (t) => t.status === "waiting" || t.status === "called"
+    ).length;
+  }
+
   function nextTokenNumber() {
     let max = 0;
     for (const t of tokens) {
@@ -100,6 +106,10 @@
     );
     if (hasWaitingSamePhone) {
       return { ok: false, error: "This phone number already has a waiting token." };
+    }
+
+    if (countTaken() >= limit) {
+      return { ok: false, error: "The clinic is full for today. No more tokens can be booked." };
     }
 
     const token = nextTokenNumber();
