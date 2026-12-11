@@ -13,7 +13,7 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
 ## Rules
 - R1: A booking needs a name and a phone number. Tokens start at 1 and go up by 1.
 - R1a: The phone is how a patient is recognised. The page accepts only digits, spaces and dashes, and the phone must be exactly 11 digits, like 03001234567. logic.js only demands 5 digits or more, because the given tests use short phones like "0300-1" and tests.js may not be changed. Compare digits only, so "0300-1" and "0300 1" are the same patient. Save the phone as typed, trimmed.
-- R1b: The name is trimmed and needs at least 1 letter. Digits are refused.
+- R1b: The name is trimmed and needs at least 1 letter. Digits are allowed when a letter is present, because the given tests use names like "Patient 1".
 - R1c: The next token number is the highest token in the list plus 1. The first booking is 1. Called and cancelled tokens keep their numbers, so a number is never given twice. No separate counter is saved; the number is worked out from the list.
 - R2: One phone number cannot have two waiting tokens. After a token is called or cancelled, the same patient can book again.
 - R2a: The duplicate check compares digits only (R1a) and looks only at waiting tokens. A called or cancelled token with the same phone does not block a new booking.
@@ -34,7 +34,7 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
-- Name is empty, only spaces, or contains digits: refused, message under the booking form.
+- Name is empty, only spaces, or has no letter: refused, message under the booking form.
 - Phone has letters or symbols, is shorter than 11 digits in the page, or shorter than 5 digits in logic.js: refused.
 - The same phone already has a waiting token: refused (R2).
 - The limit is reached (waiting + called): refused, nothing is added (R3a).
@@ -58,3 +58,4 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
 
 ## Change log
 - Version 1 (2026-12-10): first version, R1 to R7 written from client-brief.md.
+- Version 2 (2026-12-11): R1b changed to allow digits when the name has a letter, so the given tests (names like "Patient 1") can pass unchanged.

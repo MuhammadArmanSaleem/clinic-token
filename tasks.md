@@ -6,7 +6,7 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
   Check: `createClinic().getTokens()` is `[]`. A valid saved token comes back. `limit: 3` is accepted. A bad status, a repeated token number, or `limit: 0` gives an empty clinic. Tests still show 0 of 8, because `book` does not exist yet.
 
 - [x] **Task 2 (R1, R1a, R1b, R1c, R2, R2a) — file: logic.js.** Add `book({ name, phone })`: name and phone checks, next token number, and the waiting-phone duplicate check.
-  Check: tests T1, T2 and T3 pass (**3 of 8**). In the console, booking a name with digits is refused, a 3-digit phone is refused, and the same phone twice is refused with a clear message.
+  Check: tests T1, T2 and T3 pass (**3 of 8**). In the console, a name with no letter is refused, a 3-digit phone is refused, and the same phone twice is refused with a clear message.
 
 - [x] **Task 3 (R3, R3a) — file: logic.js.** Add the limit count (waiting + called) and refuse a booking at the limit.
   Check: T4 passes (**4 of 8**). With `limit: 3`, the fourth booking is refused and the list still has 3 tokens.

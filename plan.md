@@ -42,7 +42,7 @@ One localStorage key, `clinic-tokens-v1` (R7a). Nothing else is stored:
 | Function | Rules | What it does |
 |---|---|---|
 | `normalizePhone(value)` | R1a | Digits only: removes spaces and dashes. Used by the duplicate check and by the patient lookup, so a saved phone is found however it is typed. |
-| `isNameText(text)` | R1b | Trimmed, at least 1 letter, no digits. |
+| `isNameText(text)` | R1b | Trimmed, at least 1 letter; digits are allowed when a letter is present. |
 | `isStatus(value)` | R7a | True only for "waiting", "called" or "cancelled". |
 | `createClinic(savedData)` | R7b | Returns the object of functions. `limit` defaults to 20 and must be a whole number of 1 or more; `tokens` must be an array of `{ token: whole number > 0, name: string, phone: string, status: valid }` with no repeated token numbers. Any bad part means start empty. Always deep-copies. |
 | `nextTokenNumber()` | R1c | Highest saved token + 1, or 1 when the list is empty. |
