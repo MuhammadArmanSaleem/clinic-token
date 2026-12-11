@@ -152,6 +152,21 @@
     return { ok: true, token: lowest.token };
   }
 
+  function markNoShow(tokenNumber) {
+    const found = tokens.find((t) => t.token === tokenNumber);
+    if (!found) {
+      return { ok: false, error: "No token has that number." };
+    }
+    if (found.status === "waiting") {
+      return { ok: false, error: "Token " + tokenNumber + " has not been called yet." };
+    }
+    if (found.status === "cancelled") {
+      return { ok: false, error: "Token " + tokenNumber + " is already cancelled." };
+    }
+    found.status = "cancelled";
+    return { ok: true };
+  }
+
   function getTokens() {
     return tokens.map(t => ({
       token: t.token,
@@ -165,6 +180,7 @@
     book,
     cancel,
     callNext,
+    markNoShow,
     getTokens
   };
 }

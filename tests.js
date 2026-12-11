@@ -28,5 +28,17 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
   refused(clinic(0).callNext());
 });
 
-// MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+// MY TESTS (added after the client change)
+test("T9 (R8) A called patient can be marked as a no-show", () => {
+  const c = createClinic({ limit: 1 });
+  accepted(c.book(p(1)));
+  accepted(c.callNext());
+  accepted(c.markNoShow(1));
+  equal(statusOf(c, 1), "cancelled", "Status");
+  accepted(c.book(p(2)), "Booking after a no-show frees a place");
+});
+test("T10 (R8) Only a called token can be marked as a no-show", () => {
+  const c = clinic(2);
+  refused(c.markNoShow(1));
+  equal(statusOf(c, 1), "waiting", "Status");
+});
