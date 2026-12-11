@@ -42,6 +42,15 @@ const CONTENT = {
     keep: "Keep",
     cancelToken: "Cancel token"
   },
+  call: {
+    heading: "Call the next patient",
+    button: "Call next",
+    nowServing: "Now serving",
+    noneYet: "None yet",
+    called: function (token) {
+      return "Now serving token " + token + ".";
+    }
+  },
   status: {
     waiting: "Waiting",
     called: "Called",

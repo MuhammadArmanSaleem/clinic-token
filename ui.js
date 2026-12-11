@@ -119,7 +119,9 @@
 
     tokens.forEach(function (token) {
       var row = document.createElement("tr");
-      row.className = "border-b border-slate-100 last:border-0";
+      row.className =
+        "border-b border-slate-100 last:border-0" +
+        (token.status === "called" ? " bg-green-50" : "");
 
       row.appendChild(cell(String(token.token), "py-2 pr-3 font-medium"));
       row.appendChild(cell(token.name, "py-2 pr-3"));
@@ -129,6 +131,17 @@
 
       tbody.appendChild(row);
     });
+
+    var nowServing = null;
+    tokens.forEach(function (token) {
+      if (token.status === "called" && (nowServing === null || token.token > nowServing)) {
+        nowServing = token.token;
+      }
+    });
+    setText(
+      "now-serving-value",
+      nowServing === null ? CONTENT.call.noneYet : String(nowServing)
+    );
 
     var empty = document.getElementById("empty-list");
     empty.textContent = CONTENT.list.empty;
@@ -166,6 +179,18 @@
     showMessage("list", CONTENT.cancel.cancelled(tokenNumber), false);
   }
 
+  function callNextPatient() {
+    var result = clinic.callNext();
+    if (!result.ok) {
+      showMessage("call", result.error, true);
+      return;
+    }
+
+    saveClinic();
+    render();
+    showMessage("call", CONTENT.call.called(result.token), false);
+  }
+
   function applyContent() {
     document.title = CONTENT.title;
     setText("app-title", CONTENT.title);
@@ -180,6 +205,9 @@
     setText("col-phone", CONTENT.list.columns.phone);
     setText("col-status", CONTENT.list.columns.status);
     setText("col-action", CONTENT.list.columns.action);
+    setText("call-heading", CONTENT.call.heading);
+    setText("call-next-button", CONTENT.call.button);
+    setText("now-serving-label", CONTENT.call.nowServing);
     setText("dialog-title", CONTENT.dialog.title);
     setText("keep-button", CONTENT.dialog.keep);
     setText("cancel-token-button", CONTENT.dialog.cancelToken);
@@ -220,6 +248,7 @@
   }
 
   document.getElementById("booking-form").addEventListener("submit", onBook);
+  document.getElementById("call-next-button").addEventListener("click", callNextPatient);
   document.getElementById("keep-button").addEventListener("click", closeCancelDialog);
   document.getElementById("cancel-token-button").addEventListener("click", function () {
     if (pendingCancel !== null) {

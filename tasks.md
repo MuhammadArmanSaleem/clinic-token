@@ -23,7 +23,7 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
 - [x] **Task 7 (R4, R4a, R4b, R6a) — files: index.html, content.js, ui.js.** Add a Cancel button only on waiting rows, the confirmation dialog (Keep / Cancel token, Escape closes), saving and the list message.
   Check: cancelling token 2 asks first; Keep changes nothing and shows no message; Cancel token marks it cancelled, says so under the list, and a refresh keeps it cancelled. A called row has no Cancel button. Tests still 8 of 8.
 
-- [ ] **Task 8 (R5, R5a, R6a) — files: index.html, content.js, ui.js.** Add the Call next button, the "Now serving" line, the called-row highlight, and the refusal when nobody is waiting.
+- [x] **Task 8 (R5, R5a, R6a) — files: index.html, content.js, ui.js.** Add the Call next button, the "Now serving" line, the called-row highlight, and the refusal when nobody is waiting.
   Check: Call next picks the lowest waiting token, the line says "Now serving token 1", and the row is marked called. Calling again moves to the next waiting token. With none waiting, the call slot shows a message and the list does not change. The line still shows the right token after a refresh. Tests still 8 of 8.
 
 ---
