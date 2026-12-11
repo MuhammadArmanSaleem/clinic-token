@@ -81,6 +81,19 @@
     </div>
   </dialog>
 
+  <dialog id="noshow-dialog" class="w-full max-w-sm rounded-lg p-0 backdrop:bg-slate-900/40">
+    <div class="p-5">
+      <h2 id="noshow-title" class="text-lg font-semibold"></h2>
+      <p id="noshow-text" class="mt-2 text-sm text-slate-600"></p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="noshow-keep-button" type="button"
+                class="rounded border border-slate-300 px-4 py-2 hover:bg-slate-50"></button>
+        <button id="noshow-confirm-button" type="button"
+                class="rounded bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700"></button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="content.js"></script>
   <script src="logic.js"></script>
   <script src="ui.js"></script>

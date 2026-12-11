@@ -34,13 +34,24 @@ const CONTENT = {
       return "Token " + token + " cancelled.";
     }
   },
+  noShow: {
+    button: "No-show",
+    marked: function (token) {
+      return "Token " + token + " marked as a no-show.";
+    }
+  },
   dialog: {
     title: "Cancel this token?",
     question: function (token, name) {
       return "Token " + token + " for " + name + " will be cancelled.";
     },
     keep: "Keep",
-    cancelToken: "Cancel token"
+    cancelToken: "Cancel token",
+    noShowTitle: "Mark this patient as a no-show?",
+    noShowQuestion: function (token, name) {
+      return "Token " + token + " for " + name + " did not come.";
+    },
+    noShow: "Mark no-show"
   },
   call: {
     heading: "Call the next patient",

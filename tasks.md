@@ -35,7 +35,7 @@ After Task 8: open index.html and use the app like the desk would, refresh, then
 - [x] **Task 9 (R8) — files: logic.js, tests.js.** Add `markNoShow(token)`: only a called token can be marked, unknown and non-called tokens are refused, the record stays as cancelled. Add T9 and T10 at the bottom of tests.js.
   Check: T9 and T10 pass (**10 of 10**). In the console, marking a waiting token as a no-show is refused and the status stays waiting. A no-show frees a place under the limit.
 
-- [ ] **Task 10 (R8, R8a, R6a) — files: index.html, content.js, ui.js.** Add a No-show button only on called rows, the confirmation dialog (Keep / Mark no-show, Escape closes), saving and the list message.
+- [x] **Task 10 (R8, R8a, R6a) — files: index.html, content.js, ui.js.** Add a No-show button only on called rows, the confirmation dialog (Keep / Mark no-show, Escape closes), saving and the list message.
   Check: marking a called token asks first; Keep changes nothing and shows no message; Mark no-show cancels it, says so under the list, and a refresh keeps it cancelled. A waiting or cancelled row has no No-show button. Tests still 10 of 10.
 
 ---

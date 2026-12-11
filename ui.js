@@ -18,6 +18,7 @@
 
   var clinic = loadClinic();
   var pendingCancel = null;
+  var pendingNoShow = null;
 
   function loadClinic() {
     try {
@@ -107,6 +108,16 @@
         openCancelDialog(token);
       });
       td.appendChild(button);
+    } else if (token.status === "called") {
+      var noShow = document.createElement("button");
+      noShow.type = "button";
+      noShow.className =
+        "rounded border border-amber-300 px-3 py-1 text-xs font-medium text-amber-800 hover:bg-amber-50";
+      noShow.textContent = CONTENT.noShow.button;
+      noShow.addEventListener("click", function () {
+        openNoShowDialog(token);
+      });
+      td.appendChild(noShow);
     }
 
     return td;
@@ -179,6 +190,37 @@
     showMessage("list", CONTENT.cancel.cancelled(tokenNumber), false);
   }
 
+  function openNoShowDialog(token) {
+    pendingNoShow = token.token;
+    setText("noshow-title", CONTENT.dialog.noShowTitle);
+    setText("noshow-text", CONTENT.dialog.noShowQuestion(token.token, token.name));
+    var dialog = document.getElementById("noshow-dialog");
+    dialog.showModal();
+    document.getElementById("noshow-keep-button").focus();
+  }
+
+  function closeNoShowDialog() {
+    pendingNoShow = null;
+    var dialog = document.getElementById("noshow-dialog");
+    if (dialog.open) {
+      dialog.close();
+    }
+  }
+
+  function markTokenNoShow(tokenNumber) {
+    var result = clinic.markNoShow(tokenNumber);
+    closeNoShowDialog();
+
+    if (!result.ok) {
+      showMessage("list", result.error, true);
+      return;
+    }
+
+    saveClinic();
+    render();
+    showMessage("list", CONTENT.noShow.marked(tokenNumber), false);
+  }
+
   function callNextPatient() {
     var result = clinic.callNext();
     if (!result.ok) {
@@ -211,6 +253,9 @@
     setText("dialog-title", CONTENT.dialog.title);
     setText("keep-button", CONTENT.dialog.keep);
     setText("cancel-token-button", CONTENT.dialog.cancelToken);
+    setText("noshow-title", CONTENT.dialog.noShowTitle);
+    setText("noshow-keep-button", CONTENT.dialog.keep);
+    setText("noshow-confirm-button", CONTENT.dialog.noShow);
 
     document.getElementById("name-input").placeholder =
       CONTENT.booking.namePlaceholder;
@@ -257,6 +302,15 @@
   });
   document.getElementById("cancel-dialog").addEventListener("close", function () {
     pendingCancel = null;
+  });
+  document.getElementById("noshow-keep-button").addEventListener("click", closeNoShowDialog);
+  document.getElementById("noshow-confirm-button").addEventListener("click", function () {
+    if (pendingNoShow !== null) {
+      markTokenNoShow(pendingNoShow);
+    }
+  });
+  document.getElementById("noshow-dialog").addEventListener("close", function () {
+    pendingNoShow = null;
   });
 
   applyContent();
