@@ -1,0 +1,35 @@
+// All user-facing text for the Clinic Tokens page lives here.
+const CONTENT = {
+  title: "Clinic Tokens",
+  intro: "Book a token for each patient and keep the queue in order.",
+  booking: {
+    heading: "Book a token",
+    nameLabel: "Name",
+    namePlaceholder: "e.g. Ahmed",
+    phoneLabel: "Phone",
+    phonePlaceholder: "e.g. 03001234567",
+    bookButton: "Book",
+    booked: function (token) {
+      return "Token " + token + " booked.";
+    }
+  },
+  messages: {
+    phoneCharacters: "The phone can only contain digits, spaces and dashes.",
+    phoneDigits: "The phone must be exactly 11 digits, like 03001234567."
+  },
+  list: {
+    heading: "All tokens",
+    empty: "No tokens yet.",
+    columns: {
+      token: "Token",
+      name: "Name",
+      phone: "Phone",
+      status: "Status"
+    }
+  },
+  status: {
+    waiting: "Waiting",
+    called: "Called",
+    cancelled: "Cancelled"
+  }
+};

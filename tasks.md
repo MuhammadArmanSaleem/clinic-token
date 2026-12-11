@@ -17,7 +17,7 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
 - [x] **Task 5 (R5, R5a) — file: logic.js.** Add `callNext()`: lowest waiting token, refused when nobody is waiting.
   Check: T7 and T8 pass (**8 of 8**). Calling next twice gives the two lowest waiting numbers, and a cancelled number is skipped.
 
-- [ ] **Task 6 (R1a, R6a, R7, R7a) — files: index.html, content.js, ui.js.** Build the page: Tailwind, the booking form with the 11-digit phone rule, the token list with the three status badges, three message slots, load/save, "No tokens yet.".
+- [x] **Task 6 (R1a, R6a, R7, R7a) — files: index.html, content.js, ui.js.** Build the page: Tailwind, the booking form with the 11-digit phone rule, the token list with the three status badges, three message slots, load/save, "No tokens yet.".
   Check: booking Ahmed and Sara shows tokens 1 and 2 as waiting. A 10-digit phone is refused under the form. A refresh keeps both tokens. Tests still show 8 of 8.
 
 - [ ] **Task 7 (R4, R4a, R4b, R6a) — files: index.html, content.js, ui.js.** Add a Cancel button only on waiting rows, the confirmation dialog (Keep / Cancel token, Escape closes), saving and the list message.
