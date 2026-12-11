@@ -138,6 +138,20 @@
     return { ok: true };
   }
 
+  function callNext() {
+    let lowest = null;
+    for (const t of tokens) {
+      if (t.status === "waiting" && (lowest === null || t.token < lowest.token)) {
+        lowest = t;
+      }
+    }
+    if (lowest === null) {
+      return { ok: false, error: "Nobody is waiting right now." };
+    }
+    lowest.status = "called";
+    return { ok: true, token: lowest.token };
+  }
+
   function getTokens() {
     return tokens.map(t => ({
       token: t.token,
@@ -150,6 +164,7 @@
   return {
     book,
     cancel,
+    callNext,
     getTokens
   };
 }

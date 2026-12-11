@@ -14,7 +14,7 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
 - [x] **Task 4 (R4, R4b) — file: logic.js.** Add `cancel(token)`: only a waiting token can be cancelled, unknown numbers refused, the record stays as cancelled.
   Check: T5 and T6 pass (**6 of 8**). Cancelling the same token twice is refused, and cancelling a called token is refused with the status unchanged.
 
-- [ ] **Task 5 (R5, R5a) — file: logic.js.** Add `callNext()`: lowest waiting token, refused when nobody is waiting.
+- [x] **Task 5 (R5, R5a) — file: logic.js.** Add `callNext()`: lowest waiting token, refused when nobody is waiting.
   Check: T7 and T8 pass (**8 of 8**). Calling next twice gives the two lowest waiting numbers, and a cancelled number is skipped.
 
 - [ ] **Task 6 (R1a, R6a, R7, R7a) — files: index.html, content.js, ui.js.** Build the page: Tailwind, the booking form with the 11-digit phone rule, the token list with the three status badges, three message slots, load/save, "No tokens yet.".
