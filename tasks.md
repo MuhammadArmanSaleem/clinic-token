@@ -1,6 +1,6 @@
 # tasks.md: small steps in order
 
-Eight tasks for version 1. Each one names its rule numbers and how to check it. Tick a task only after its check passes.
+Eight tasks for version 1, plus two for the client change. Each one names its rule numbers and how to check it. Tick a task only after its check passes.
 
 - [x] **Task 1 (R7a, R7b) — file: logic.js.** Add `createClinic(savedData)` with the `limit` and `tokens` checks, a deep copy, and `getTokens()`. Bad or missing data means an empty clinic with limit 20.
   Check: `createClinic().getTokens()` is `[]`. A valid saved token comes back. `limit: 3` is accepted. A bad status, a repeated token number, or `limit: 0` gives an empty clinic. Tests still show 0 of 8, because `book` does not exist yet.
@@ -28,7 +28,17 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
 
 ---
 
-After Task 8: open index.html and use the app like the desk would, refresh, then commit "2 Version 1". The client change (R8) starts a new set of tasks after that.
+After Task 8: open index.html and use the app like the desk would, refresh, then commit "2 Version 1". Tasks 9 and 10 add the client change (R8, R8a).
+
+## Client change tasks
+
+- [ ] **Task 9 (R8) — files: logic.js, tests.js.** Add `markNoShow(token)`: only a called token can be marked, unknown and non-called tokens are refused, the record stays as cancelled. Add T9 and T10 at the bottom of tests.js.
+  Check: T9 and T10 pass (**10 of 10**). In the console, marking a waiting token as a no-show is refused and the status stays waiting. A no-show frees a place under the limit.
+
+- [ ] **Task 10 (R8, R8a, R6a) — files: index.html, content.js, ui.js.** Add a No-show button only on called rows, the confirmation dialog (Keep / Mark no-show, Escape closes), saving and the list message.
+  Check: marking a called token asks first; Keep changes nothing and shows no message; Mark no-show cancels it, says so under the list, and a refresh keeps it cancelled. A waiting or cancelled row has no No-show button. Tests still 10 of 10.
+
+---
 
 ## Rule coverage
 
@@ -45,8 +55,10 @@ After Task 8: open index.html and use the app like the desk would, refresh, then
 | R4b | 4, 7 |
 | R5 | 5, 8 |
 | R5a | 5, 8 |
-| R6 | 2, 3, 4, 5, 6, 7, 8 |
-| R6a | 6, 7, 8 |
+| R6 | 2, 3, 4, 5, 6, 7, 8, 9, 10 |
+| R6a | 6, 7, 8, 10 |
 | R7 | 6 |
 | R7a | 1, 6 |
 | R7b | 1, 6 |
+| R8 | 9, 10 |
+| R8a | 10 |

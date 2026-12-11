@@ -6,6 +6,7 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
 ## Features
 - Book a token with the patient's name and phone
 - Cancel a waiting token, after asking first
+- Mark a called patient as a no-show, after asking first
 - Call the next patient
 - Show every token with its status: waiting, called or cancelled
 - Show which token is now being served
@@ -31,6 +32,8 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
   `{ version: 1, limit: 20, tokens: [ { token, name, phone, status } ] }`
   where `status` is "waiting", "called" or "cancelled".
 - R7b: On the first open nothing is saved yet, so the list is empty and "Now serving" says "None yet". On every normal open the saved tokens are loaded and shown (that is R7). Only if the saved data is damaged or from another version is it thrown away and the app starts empty, so the desk never sees a technical error.
+- R8: Only a called token can be marked as a no-show. It becomes cancelled, so it no longer counts toward the daily limit (R3a) and its number is never reused (R4). Marking a waiting, cancelled or unknown token is refused with a message.
+- R8a: A No-show button appears only on called rows. It asks first, with a small dialog that names the token and the patient, and has a Keep button and a Mark no-show button. Keep, or the Escape key, closes the dialog, changes nothing and shows no message. Only Mark no-show marks it, and the confirmation appears in the list message slot (R6a).
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -42,6 +45,11 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
 - Cancel a number that does not exist: refused, nothing changes (R4b).
 - Cancel a token that is already cancelled: refused, the status stays cancelled.
 - Keep or Escape in the cancel dialog: nothing is cancelled, no message.
+- Mark a waiting token as a no-show: refused, the status stays waiting (R8).
+- Mark a token that is already cancelled as a no-show: refused, the status stays cancelled.
+- Mark a number that does not exist as a no-show: refused, nothing changes.
+- Keep or Escape in the no-show dialog: nothing is marked, no message.
+- After a no-show the same phone can book again and the freed place can be taken (R2a, R3a).
 - Call next while nobody is waiting: refused with a message, the list is unchanged (R5a).
 - A cancelled token's number is not reused: after tokens 1 to 3 exist and 2 is cancelled, the next booking is 4 (R1c, R4).
 - Refresh while typing: typed values are lost, saved tokens are not.
@@ -59,3 +67,4 @@ A small clinic's front desk. Patients crowd the desk and argue about their turn.
 ## Change log
 - Version 1 (2026-12-10): first version, R1 to R7 written from client-brief.md.
 - Version 2 (2026-12-11): R1b changed to allow digits when the name has a letter, so the given tests (names like "Patient 1") can pass unchanged.
+- Version 3 (2026-12-11): client change added R8 and R8a (mark a called patient as a no-show), with new tests T9 and T10.

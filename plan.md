@@ -5,7 +5,7 @@
 
 | File | Job |
 |---|---|
-| index.html | The page. Tailwind CDN link, then three script tags in order: content.js, logic.js, ui.js. Holds the booking form (name, phone), a Call next button with the "Now serving" line, the token list, three message slots, and one cancel dialog that stays hidden until it is used. No text written by hand, only keys into content.js. |
+| index.html | The page. Tailwind CDN link, then three script tags in order: content.js, logic.js, ui.js. Holds the booking form (name, phone), a Call next button with the "Now serving" line, the token list, three message slots, and two dialogs (cancel and no-show) that stay hidden until they are used. No text written by hand, only keys into content.js. |
 | content.js | One object with the static text: headings, labels, buttons (Book, Cancel, Call next, Keep, Cancel token), column titles, status words, placeholders, success messages, "No tokens yet.", "None yet". It does **not** hold refusal text: refusals are printed exactly as logic.js returns them (AGENTS.md). |
 | logic.js | The rules only. No page, no localStorage, no content.js. Returns `{ ok: true, ... }` or `{ ok: false, error: "plain English" }`. Holds the phone, name, limit and status checks so they can be tested. |
 | ui.js | Reads the form, calls logic.js, draws the list and the Now serving line, opens the cancel dialog, writes messages into the right slot, and saves/loads localStorage under the key `clinic-tokens-v1`. Enforces the 11-digit phone (R1a). |
@@ -49,21 +49,25 @@ One localStorage key, `clinic-tokens-v1` (R7a). Nothing else is stored:
 | `countTaken()` | R3a | How many tokens are waiting or called. Cancelled tokens are not counted. |
 | `book({ name, phone })` | R1, R1a, R1b, R2, R2a, R3, R3a | Trims name and phone. Refuses a bad name, a phone under 5 digits, a phone that already has a waiting token, or a full clinic. Otherwise pushes `{ token: nextTokenNumber(), name, phone, status: "waiting" }` and returns `{ ok: true, token }`. |
 | `cancel(token)` | R4, R4b | Finds the token by number. Refuses an unknown number and any status other than waiting. Otherwise sets the status to "cancelled" and returns `{ ok: true }`. |
+| `markNoShow(token)` | R8 | Finds the token by number. Refuses an unknown number and any status other than called. Otherwise sets the status to "cancelled" and returns `{ ok: true }`. |
 | `callNext()` | R5, R5a | Finds the waiting token with the lowest number. Refuses when none is waiting. Otherwise sets it to "called" and returns `{ ok: true, token }`. |
 | `getTokens()` | R7a | A deep copy of the token list, so nothing outside can change the saved data by reference. |
 
 | Page function (ui.js) | Rules | What it does |
 |---|---|---|
-| `render()` | R1, R2, R3, R4, R5a | Rebuilds the list (token, name, phone, status) in token order, with a Cancel button only on waiting rows, sets the Now serving line from the highest called token, and shows "No tokens yet." when empty. Uses `textContent`, never `innerHTML`, for saved values. Shows waiting/called/cancelled as three different badges. |
-| `buildActionCell(token)` | R4 | A Cancel button when the status is waiting; otherwise an empty cell, so the columns stay aligned. |
+| `render()` | R1, R2, R3, R4, R5a, R8a | Rebuilds the list (token, name, phone, status) in token order, with a Cancel button only on waiting rows and a No-show button only on called rows, sets the Now serving line from the highest called token, and shows "No tokens yet." when empty. Uses `textContent`, never `innerHTML`, for saved values. Shows waiting/called/cancelled as three different badges. |
+| `buildActionCell(token)` | R4, R8a | A Cancel button when the status is waiting, a No-show button when the status is called; otherwise an empty cell, so the columns stay aligned. |
 | `openCancelDialog(token)` / `closeCancelDialog()` | R4a | Fills the dialog with "Token 2" and the patient name, remembers the token in `pendingCancel`, shows the dialog and focuses Keep. Closing hides it and clears `pendingCancel`. |
 | `cancelToken(token)` | R4, R4a, R6a | Runs only after confirmation. Refuses with the logic.js error if it is no longer waiting; otherwise saves, redraws, closes the dialog and shows the confirmation in the list slot. |
+| `openNoShowDialog(token)` / `closeNoShowDialog()` | R8a | Fills the dialog with "Token 2" and the patient name, remembers the token in `pendingNoShow`, shows the dialog and focuses Keep. Closing hides it and clears `pendingNoShow`. |
+| `markTokenNoShow(token)` | R8, R8a, R6a | Runs only after confirmation. Refuses with the logic.js error if it is not called; otherwise saves, redraws, closes the dialog and shows the confirmation in the list slot. |
 | `callNextPatient()` | R5, R5a, R6a | Calls `callNext`, saves, redraws, and shows "Now serving token 3." in the call slot, or the refusal when nobody is waiting. |
 | `showMessage(slotName, text, isError)` | R6a | Clears all three slots (booking, call, list), then writes into the slot that was used. Errors come from `result.error` exactly as returned. Success text comes from content.js. |
 | `save()` / `load()` | R7a, R7b | `save()` writes the shape above; `load()` parses with try/catch, checks `version`, and hands `{ limit, tokens }` to `createClinic`. |
-| `pendingCancel` | R4a | The token the dialog is asking about. Memory only, cleared on close and on refresh. |
+| `pendingCancel` | R4a | The token the cancel dialog is asking about. Memory only, cleared on close and on refresh. |
+| `pendingNoShow` | R8a | The token the no-show dialog is asking about. Memory only, cleared on close and on refresh. |
 
-Every rule from R1 to R7b appears in these tables at least once.
+Every rule from R1 to R8a appears in these tables at least once.
 
 ## How we will test
 - Open `tests.html` in the browser, or run the Node runner. It must show **8 of 8 tests passed** at the end of version 1. No build, no server, no install.
@@ -71,4 +75,4 @@ Every rule from R1 to R7b appears in these tables at least once.
 - Manual checks are listed task by task in tasks.md, with the rule number and what to look at.
 - Refresh the page after each manual step to prove R7 (data survives).
 - After the client change: T9 and T10 are added at the bottom of tests.js, then the page must show **10 of 10**.
-- Final check: book a few tokens, cancel one (Keep once, then Cancel token), call next twice, refresh, and confirm the list, statuses and Now serving line are still right.
+- Final check: book a few tokens, cancel one (Keep once, then Cancel token), call next twice, mark one called token as a no-show (Keep once, then Mark no-show), refresh, and confirm the list, statuses and Now serving line are still right.
