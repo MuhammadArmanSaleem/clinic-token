@@ -11,7 +11,7 @@ Eight tasks for version 1. Each one names its rule numbers and how to check it. 
 - [x] **Task 3 (R3, R3a) — file: logic.js.** Add the limit count (waiting + called) and refuse a booking at the limit.
   Check: T4 passes (**4 of 8**). With `limit: 3`, the fourth booking is refused and the list still has 3 tokens.
 
-- [ ] **Task 4 (R4, R4b) — file: logic.js.** Add `cancel(token)`: only a waiting token can be cancelled, unknown numbers refused, the record stays as cancelled.
+- [x] **Task 4 (R4, R4b) — file: logic.js.** Add `cancel(token)`: only a waiting token can be cancelled, unknown numbers refused, the record stays as cancelled.
   Check: T5 and T6 pass (**6 of 8**). Cancelling the same token twice is refused, and cancelling a called token is refused with the status unchanged.
 
 - [ ] **Task 5 (R5, R5a) — file: logic.js.** Add `callNext()`: lowest waiting token, refused when nobody is waiting.

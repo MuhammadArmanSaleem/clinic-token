@@ -123,6 +123,21 @@
     return { ok: true, token: token };
   }
 
+  function cancel(tokenNumber) {
+    const found = tokens.find((t) => t.token === tokenNumber);
+    if (!found) {
+      return { ok: false, error: "No token has that number." };
+    }
+    if (found.status === "called") {
+      return { ok: false, error: "Token " + tokenNumber + " has already been called and cannot be cancelled." };
+    }
+    if (found.status === "cancelled") {
+      return { ok: false, error: "Token " + tokenNumber + " is already cancelled." };
+    }
+    found.status = "cancelled";
+    return { ok: true };
+  }
+
   function getTokens() {
     return tokens.map(t => ({
       token: t.token,
@@ -134,6 +149,7 @@
 
   return {
     book,
+    cancel,
     getTokens
   };
 }
